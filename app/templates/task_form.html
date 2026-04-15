@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel form-panel">
+    <div class="panel-head">
+        <h2>{{ page_title }}</h2>
+        <a class="button" href="/web/tasks">Назад</a>
+    </div>
+
+    <form method="post" action="{{ action_url }}" class="task-form">
+        <label>
+            <span>Название</span>
+            <input type="text" name="title" value="{{ task.title if task else '' }}" minlength="2" maxlength="100" required>
+        </label>
+
+        <label>
+            <span>Описание</span>
+            <textarea name="description" rows="5" minlength="3" maxlength="300" required>{{ task.description if task else '' }}</textarea>
+        </label>
+
+        <label>
+            <span>Приоритет</span>
+            <select name="priority">
+                {% set current_priority = task.priority if task else 'medium' %}
+                <option value="low" {% if current_priority == 'low' %}selected{% endif %}>low</option>
+                <option value="medium" {% if current_priority == 'medium' %}selected{% endif %}>medium</option>
+                <option value="high" {% if current_priority == 'high' %}selected{% endif %}>high</option>
+            </select>
+        </label>
+
+        <label class="checkbox-row">
+            <input type="checkbox" name="completed" value="true" {% if task and task.completed %}checked{% endif %}>
+            <span>Задача выполнена</span>
+        </label>
+
+        <button type="submit" class="button primary">{{ submit_label }}</button>
+    </form>
+</section>
+{% endblock %}

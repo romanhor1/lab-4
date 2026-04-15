@@ -1,0 +1,33 @@
+### Проверка сервиса
+GET http://127.0.0.1:8000/health
+
+### Получить все задачи
+GET http://127.0.0.1:8000/api/tasks
+
+### Получить одну задачу
+GET http://127.0.0.1:8000/api/tasks/1
+
+### Создать задачу
+POST http://127.0.0.1:8000/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Подготовить Git-репозиторий",
+  "description": "Создать новый репозиторий для лабораторной работы №4 и загрузить исходный код.",
+  "priority": "high",
+  "completed": false
+}
+
+### Обновить задачу
+PUT http://127.0.0.1:8000/api/tasks/1
+Content-Type: application/json
+
+{
+  "title": "Подключить SQLAlchemy",
+  "description": "Настроить подключение SQLite через ORM и проверить создание таблицы.",
+  "priority": "high",
+  "completed": true
+}
+
+### Удалить задачу
+DELETE http://127.0.0.1:8000/api/tasks/2

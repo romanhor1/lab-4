@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ page_title }} — Lab 4</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div>
+                <div class="eyebrow">FastAPI + SQLite + SQLAlchemy</div>
+                <h1>Лабораторная работа №4</h1>
+                <p class="subtitle">Подключение БД к web-приложению и работа с задачами через интерфейс и API.</p>
+            </div>
+            <nav class="nav">
+                <a href="/web/tasks">Список задач</a>
+                <a href="/web/tasks/new">Новая задача</a>
+                <a href="/docs">Swagger</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>
